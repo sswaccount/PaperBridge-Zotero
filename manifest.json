@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "PaperBridge for Zotero",
+  "version": "0.1.0",
+  "description": "Read original and translated PDFs together and connect a local agent to your Zotero library.",
+  "applications": {
+    "zotero": {
+      "id": "paperbridge-cli@paperbridge.local",
+      "strict_min_version": "10.0",
+      "strict_max_version": "10.*",
+      "update_url": "https://paperbridge.pianobuddy.site/zotero/updates.json"
+    }
+  },
+  "author": "PaperBridge",
+  "homepage_url": "https://paperbridge.pianobuddy.site/zotero/"
+}
