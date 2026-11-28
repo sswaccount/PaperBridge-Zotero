@@ -11,7 +11,7 @@ dist = root / "dist"
 dist.mkdir(exist_ok=True)
 package = dist / ("PaperBridge-" + manifest["version"] + ".xpi")
 with ZipFile(package, "w") as archive:
-    for name in ("manifest.json", "bootstrap.js", "bilingual.js", "LICENSE"):
+    for name in ("manifest.json", "bootstrap.js", "bilingual.js", "LICENSE", *manifest["icons"].values()):
         info = ZipInfo(name)
         info.external_attr = 0o100644 << 16
         archive.writestr(info, (root / name).read_bytes(), compress_type=ZIP_DEFLATED)

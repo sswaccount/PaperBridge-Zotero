@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "PaperBridge for Zotero",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read original and translated PDFs together and connect a local agent to your Zotero library.",
   "applications": {
     "zotero": {
@@ -12,5 +12,9 @@
     }
   },
   "author": "PaperBridge",
-  "homepage_url": "https://paperbridge.pianobuddy.site/zotero/"
+  "homepage_url": "https://paperbridge.pianobuddy.site/zotero/",
+  "icons": {
+    "32": "icons/mark-32.png",
+    "96": "icons/mark-96.png"
+  }
 }
