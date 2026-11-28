@@ -1,8 +1,8 @@
 # PaperBridge for Zotero
 
-在 Zotero 中文献上点右键，选择「纸渡 · 双语对照阅读」，即可在一个标签中阅读原文和单语中文 PDF。滚动主栏会带动另一栏；副栏可以独立浏览。双击任一栏或点击栏顶按钮可切换主栏。附件需已下载到本机。此视图适合对照阅读，原生批注可在普通 Zotero 阅读标签中使用。
+在 Zotero 中文献上点右键，选择「纸渡 · 双语对照阅读」，即可在一个标签中阅读原文和单语中文 PDF。滚动主栏会带动另一栏；副栏可以独立浏览。双击任一栏或点击栏顶按钮可切换主栏。两栏 PDF 正文随 Zotero 的深浅主题同步切换。附件需已下载到本机。此视图适合对照阅读，原生批注可在普通 Zotero 阅读标签中使用。
 
-**0.1.1 公开测试版**面向 Zotero 桌面版 10.x，在 macOS 的 Zotero 10.0.9 验证。Windows 和 Linux 欢迎反馈。[下载插件](https://paperbridge.pianobuddy.site/zotero/) · [反馈问题](https://github.com/sswaccount/PaperBridge-Zotero/issues)
+**0.1.2 公开测试版**面向 Zotero 桌面版 10.x，在 macOS 的 Zotero 10.0.9 验证。Windows 和 Linux 欢迎反馈。[下载插件](https://paperbridge.pianobuddy.site/zotero/) · [反馈问题](https://github.com/sswaccount/PaperBridge-Zotero/issues)
 
 ## 安装与更新
 

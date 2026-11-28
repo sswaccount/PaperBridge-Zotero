@@ -69,20 +69,24 @@ var PaperBridgeReader = {
       if (!await item.fileExists()) throw new Error("请先下载附件：" + item.attachmentFilename);
     }
     if (this.tabs.has(parent.id)) return;
+    const lifecycle = new win.AbortController();
     const {id, container} = win.Zotero_Tabs.add({
       type: "paperbridge-bilingual", data: {itemID: parent.id}, title: "双语 · " + parent.getField("title"), select: true,
-      onClose: () => this.tabs.delete(parent.id)
+      onClose: () => {
+        lifecycle.abort();
+        this.tabs.delete(parent.id);
+      }
     });
     this.tabs.set(parent.id, {id, win});
     try {
-      await this.display(win, container, [original, chinese]);
+      await this.display(win, container, [original, chinese], lifecycle.signal);
     } catch (error) {
       if (!container.isConnected) return;
       win.Zotero_Tabs.close(id);
       throw error;
     }
   },
-  async display(win, container, items) {
+  async display(win, container, items, signal) {
     const doc = win.document;
     const row = doc.createXULElement("hbox");
     row.setAttribute("flex", "1");
@@ -102,6 +106,13 @@ var PaperBridgeReader = {
       row.append(column);
       return {label, browser};
     });
+    const theme = win.matchMedia("(prefers-color-scheme: dark)");
+    const applyTheme = () => {
+      for (const pane of panes) {
+        pane.document?.documentElement.toggleAttribute("data-paperbridge-dark", theme.matches);
+      }
+    };
+    theme.addEventListener("change", applyTheme, {signal});
     const sync = () => {
       const a = panes[primary], b = panes[1-primary];
       if (!a.viewer || !b.viewer || !a.viewer.pagesCount || !b.viewer.pagesCount) return;
@@ -134,6 +145,19 @@ var PaperBridgeReader = {
       }
       if (!row.isConnected) return;
       if (!app?.initialized) throw new Error("Zotero PDF 阅读器未能启动。");
+      pane.document = pane.browser.contentDocument;
+      const style = pane.document.createElement("style");
+      style.textContent = `
+        @media screen {
+          :root[data-paperbridge-dark] #viewerContainer,
+          :root[data-paperbridge-dark] .pdfViewer .page { background-color: #1c1c1c; }
+          :root[data-paperbridge-dark] .pdfViewer .page canvas {
+            filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.78);
+          }
+        }
+      `;
+      pane.document.head.append(style);
+      applyTheme();
       const path = await items[i].getFilePathAsync();
       const bytes = await IOUtils.read(path);
       await app.open(Cu.cloneInto({data: bytes}, inner));

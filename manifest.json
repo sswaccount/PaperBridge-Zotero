@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "PaperBridge for Zotero",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Read original and translated PDFs together and connect a local agent to your Zotero library.",
   "applications": {
     "zotero": {
